@@ -1,0 +1,10 @@
+Component,Structure,Bits,Bytes
+L1D Baseline,Berti Current Pages Table (63 entries),17262,2158
+L1D Baseline,Berti Prev Requests Table (1024 entries),28682,3586
+L1D Baseline,Berti Prev Prefetches Table (512 entries),14857,1858
+L1D Baseline,Berti Record Pages Table (1407 entries),167433,20930
+L1D Baseline,Berti IP Table (1024 entries),11264,1408
+L1D P01 Throttle,Inflight Prefetch Lateness Table (64 x 24b),1536,192
+L1D P01 Throttle,"Epoch Counters, EWMAs & Degree Cap",320,40
+L2C P01 Throttle,Inflight Prefetch Lateness Table (64 x 24b),1536,192
+L2C P01 Throttle,"Epoch Counters, EWMAs & Degree Cap",320,40

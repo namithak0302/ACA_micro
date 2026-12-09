@@ -1,0 +1,25 @@
+# Cloned upstream repos (re-created & patched automatically by scripts/setup_repos.sh)
+ChampSim/
+DPC4/
+
+# Large / generated build artifacts & downloaded traces
+traces/*.gz
+traces/*.xz
+traces/cache/
+ChampSim/bin/
+ChampSim/.csconfig/
+ChampSim/vcpkg_installed/
+ChampSim/vcpkg/buildtrees/
+ChampSim/vcpkg/downloads/
+ChampSim/vcpkg/packages/
+ChampSim/_configuration.mk
+ChampSim/absolute.options
+ChampSim/inc/champsim_constants.h
+ChampSim/inc/cache_modules.h
+ChampSim/inc/ooo_cpu_modules.h
+ChampSim/src/core_inst.cc
+*.o
+*.d
+__pycache__/
+*.pyc
+.DS_Store
