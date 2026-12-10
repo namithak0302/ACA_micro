@@ -1,5 +1,1 @@
-#define P01_PYTHIA_CLASS pythia_ba
-#define P01_PYTHIA_MODE p01::ThrottleMode::BA_ADAPTIVE
-#define P01_PYTHIA_FIXED_CAP 6
-#define P01_PYTHIA_EPOCH_INSTS 250000
-#include "../pythia_p01/pythia_p01_impl.hpp"
+#include "pythia_ba.h"

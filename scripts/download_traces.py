@@ -32,7 +32,7 @@ def download_file(url: str, dest: Path, expected_bytes: int) -> None:
         dest.unlink()
         existing = 0
 
-    req = urllib.request.Request(url)
+    req = urllib.request.Request(url, headers={"User-Agent": "curl/8.5.0"})
     if existing > 0:
         req.add_header("Range", f"bytes={existing}-")
 

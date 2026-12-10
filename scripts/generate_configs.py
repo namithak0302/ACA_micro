@@ -43,30 +43,34 @@ def main() -> None:
     with base_cfg_path.open("r", encoding="utf-8") as f:
         base_cfg = json.load(f)
 
-    # 1. Generate thin prefetcher module wrappers
+    # 1. Generate thin prefetcher module wrappers (.h for cache_modules.h + .cc for Makefile)
     pref_dir = repo_root / "prefetcher"
     for suffix, mode_enum, berti_cap, pythia_cap in WRAPPER_SPECS:
         b_dir = pref_dir / f"berti_{suffix}"
         b_dir.mkdir(parents=True, exist_ok=True)
-        b_code = (
+        b_h = (
+            f"#pragma once\n"
             f"#define P01_BERTI_CLASS berti_{suffix}\n"
             f"#define P01_BERTI_MODE {mode_enum}\n"
             f"#define P01_BERTI_FIXED_CAP {berti_cap}\n"
             f"#define P01_BERTI_EPOCH_INSTS {EPOCH_INSTS}\n"
             '#include "../berti_p01/berti_p01_impl.hpp"\n'
         )
-        (b_dir / f"berti_{suffix}.cc").write_text(b_code, encoding="utf-8")
+        (b_dir / f"berti_{suffix}.h").write_text(b_h, encoding="utf-8")
+        (b_dir / f"berti_{suffix}.cc").write_text(f'#include "berti_{suffix}.h"\n', encoding="utf-8")
 
         p_dir = pref_dir / f"pythia_{suffix}"
         p_dir.mkdir(parents=True, exist_ok=True)
-        p_code = (
+        p_h = (
+            f"#pragma once\n"
             f"#define P01_PYTHIA_CLASS pythia_{suffix}\n"
             f"#define P01_PYTHIA_MODE {mode_enum}\n"
             f"#define P01_PYTHIA_FIXED_CAP {pythia_cap}\n"
             f"#define P01_PYTHIA_EPOCH_INSTS {EPOCH_INSTS}\n"
             '#include "../pythia_p01/pythia_p01_impl.hpp"\n'
         )
-        (p_dir / f"pythia_{suffix}.cc").write_text(p_code, encoding="utf-8")
+        (p_dir / f"pythia_{suffix}.h").write_text(p_h, encoding="utf-8")
+        (p_dir / f"pythia_{suffix}.cc").write_text(f'#include "pythia_{suffix}.h"\n', encoding="utf-8")
 
     # 2. Generate 32 JSON configs (4 bandwidths x 8 policies)
     cfg_dir = repo_root / "configs"

@@ -1,0 +1,4 @@
+=== Build Timestamp (UTC): 2026-12-10T16:55:46Z ===
+ChampSim commit: 6513c5c45212ca677a9f046a51f278a70b0360f0
+DPC4 commit: 051684493c8439312b9c4c3af38fa25100834afa
+Compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0

@@ -19,8 +19,12 @@ mkdir -p "${LOG_DIR}"
 
 cd "${CHAMPSIM_DIR}"
 
-# Ensure vcpkg dependencies are installed
-if [ ! -d "${CHAMPSIM_DIR}/vcpkg_installed" ]; then
+# Use preinstalled system deps inside Docker (/opt/champsim-deps/x64-linux) when present,
+# avoiding slow vcpkg source builds on NTFS bind mounts.
+MAKE_EXTRA_ARGS=()
+if [ -d "/opt/champsim-deps/x64-linux" ]; then
+  MAKE_EXTRA_ARGS+=( "TRIPLET_DIR=/opt/champsim-deps/x64-linux" )
+elif [ ! -d "${CHAMPSIM_DIR}/vcpkg_installed" ]; then
   echo "[build_all] Bootstrapping vcpkg and installing ChampSim dependencies..."
   git submodule update --init --recursive
   ./vcpkg/bootstrap-vcpkg.sh -disableMetrics
@@ -32,7 +36,7 @@ CONFIG_GLOB="${CONFIG_GLOB:-*.json}"
 CONFIG_FILES=( "${CONFIG_DIR}"/${CONFIG_GLOB} )
 
 echo "[build_all] Configuring ${#CONFIG_FILES[@]} build(s)..."
-./config.sh \
+python3 ./config.sh \
   --prefetcher-dir "${PREF_DIR}" \
   --no-compile-all-modules \
   --bindir "${CHAMPSIM_DIR}/bin" \
@@ -40,8 +44,9 @@ echo "[build_all] Configuring ${#CONFIG_FILES[@]} build(s)..."
   "${CONFIG_FILES[@]}" 2>&1 | tee "${LOG_DIR}/config.log"
 
 NPROC="$(nproc 2>/dev/null || echo 4)"
+rm -f "${CHAMPSIM_DIR}/absolute.options" "${CHAMPSIM_DIR}/.csconfig/generated_environment.d" "${CHAMPSIM_DIR}/.csconfig/generated_environment.o"
 echo "[build_all] Building with make -j${NPROC}..."
-make -j"${NPROC}" 2>&1 | tee "${LOG_DIR}/build.log"
+make -j"${NPROC}" "${MAKE_EXTRA_ARGS[@]}" 2>&1 | tee "${LOG_DIR}/build.log"
 
 echo "[build_all] Built binaries:"
 ls -lh "${CHAMPSIM_DIR}/bin" | tee -a "${LOG_DIR}/build_info.txt"

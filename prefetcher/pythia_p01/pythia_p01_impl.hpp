@@ -414,11 +414,4 @@ public:
   void prefetcher_final_stats() { throttle_.print_stats("L2C"); }
 };
 
-// Include upstream Pythia support translation units cleanly
-#include "../../ChampSim/prefetcher/pythia/feature_knowledge.cc"
-#include "../../ChampSim/prefetcher/pythia/learning_engine_base.cc"
-#include "../../ChampSim/prefetcher/pythia/learning_engine_featurewise.cc"
-#include "../../ChampSim/prefetcher/pythia/pythia_helper.cc"
-#include "../../ChampSim/prefetcher/pythia/util/util.cc"
-
 #endif // PYTHIA_P01_IMPL_HPP
